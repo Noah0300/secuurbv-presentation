@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/secuurbv-presentation/static/css/main.92073a7b.css",
+    "main.js": "/secuurbv-presentation/static/js/main.a4372934.js",
+    "static/media/hero-header.jpg": "/secuurbv-presentation/static/media/hero-header.ab253fa09f9d2cc70924.jpg",
+    "index.html": "/secuurbv-presentation/index.html",
+    "main.92073a7b.css.map": "/secuurbv-presentation/static/css/main.92073a7b.css.map",
+    "main.a4372934.js.map": "/secuurbv-presentation/static/js/main.a4372934.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.92073a7b.css",
+    "static/js/main.a4372934.js"
+  ]
+}
