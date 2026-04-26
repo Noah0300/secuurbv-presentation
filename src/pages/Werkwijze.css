@@ -1,0 +1,105 @@
+.werkwijze-page {
+  background: #ffffff;
+}
+
+.section.werkwijze-header {
+  background: #ffffff;
+  color: var(--heading-color);
+  border-bottom: none;
+  padding-top: 30px;
+  padding-bottom: 6px;
+}
+
+.werkwijze-header h1,
+.werkwijze-header .subtitle {
+  color: var(--heading-color);
+}
+
+.werkwijze-header h1 {
+  margin-bottom: 8px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #FF6600;
+  text-align: center;
+}
+
+.werkwijze-header .subtitle {
+  color: var(--text-color);
+  max-width: 900px;
+  font-size: 1.08rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section.werkwijze-content {
+  padding-top: 16px;
+  padding-bottom: 70px;
+}
+
+.werkwijze-flow {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.werkwijze-block {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #ebebeb;
+  border-left: 4px solid #f06923;
+  border-radius: 8px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+}
+
+.werkwijze-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #f06923;
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-top: 0.2rem;
+}
+
+.werkwijze-block-content h2 {
+  margin-bottom: 0.5rem;
+  color: #313131;
+  font-size: 1.35rem;
+}
+
+.werkwijze-block-content p {
+  margin: 0;
+  color: #555;
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .section.werkwijze-header {
+    padding-top: 20px;
+    padding-bottom: 4px;
+  }
+
+  .werkwijze-header h1 {
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+  }
+
+  .section.werkwijze-content {
+    padding-top: 12px;
+    padding-bottom: 45px;
+  }
+
+  .werkwijze-block {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .werkwijze-step {
+    margin-top: 0;
+  }
+}
