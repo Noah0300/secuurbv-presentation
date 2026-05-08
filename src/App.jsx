@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import CookieBanner from './components/CookieBanner';
 import Home from './pages/Home';
 import OverOns from './pages/OverOns';
 import Werkwijze from './pages/Werkwijze';
@@ -28,6 +29,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/over-ons" element={<OverOns />} />
           <Route path="/werkwijze" element={<Werkwijze />} />
+          {/* Legacy WordPress sub-page URLs — redirect to consolidated /werkwijze to preserve backlinks/SEO */}
           <Route path="/werkwijze/onderzoek-en-advies" element={<Navigate to="/werkwijze" replace />} />
           <Route path="/werkwijze/de-uitvoering" element={<Navigate to="/werkwijze" replace />} />
           <Route path="/werkwijze/het-eindrapport" element={<Navigate to="/werkwijze" replace />} />
@@ -42,6 +44,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <CookieBanner />
     </div>
   );
 }

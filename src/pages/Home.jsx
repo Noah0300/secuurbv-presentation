@@ -1,12 +1,38 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { siteData } from '../data/siteData';
 import FinalCtaBanner from '../components/FinalCtaBanner';
 import Seo from '../components/Seo';
+import { useCookieConsent } from '../components/CookieConsent';
 import '../pages/Home.css';
 
 export default function Home() {
   const { homepage } = siteData;
+  const [safetyVideoLoaded, setSafetyVideoLoaded] = useState(false);
+  const { consent, accept } = useCookieConsent();
+  const cookiesAccepted = consent === 'accepted';
+
+  const homeStructuredData = useMemo(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Passieve en bouwkundige brandveiligheid',
+    provider: { '@type': 'Organization', name: 'Secuur Brandveiligheid B.V.' },
+    serviceType: 'Brandveiligheidsadvies en uitvoering',
+    areaServed: 'Nederland',
+    url: 'https://www.secuurbv.nl',
+    description: 'Onderzoek, advies en uitvoering van passieve en bouwkundige brandveiligheid met minimale overlast.',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Brandveiligheidsdiensten',
+      itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Onderzoek en advies' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Uitvoering brandvertragende maatregelen' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Eindrapportage en certificering' } }
+      ]
+    }
+  }), []);
+
+  const homeBreadcrumbs = useMemo(() => [{ name: 'Home', path: '/' }], []);
 
   return (
     <div>
@@ -14,40 +40,20 @@ export default function Home() {
         title="Home"
         description="Secuur Brandveiligheid BV is specialist in passieve en bouwkundige brandveiligheid. Wij verzorgen onderzoek, uitvoering en rapportage met minimale overlast voor zorginstellingen, corporaties en aannemers."
         keywords="passieve brandveiligheid, bouwkundige brandveiligheid, brandvertragende oplossingen, brandveiligheid Schiedam, Secuur Brandveiligheid"
-        breadcrumbItems={[{ name: 'Home', path: '/' }]}
-        structuredData={{
-          '@context': 'https://schema.org',
-          '@type': 'Service',
-          name: 'Passieve en bouwkundige brandveiligheid',
-          provider: {
-            '@type': 'Organization',
-            name: 'Secuur Brandveiligheid B.V.'
-          },
-          serviceType: 'Brandveiligheidsadvies en uitvoering',
-          areaServed: 'Nederland',
-          url: 'https://www.secuurbv.nl',
-          description: 'Onderzoek, advies en uitvoering van passieve en bouwkundige brandveiligheid met minimale overlast.',
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: 'Brandveiligheidsdiensten',
-            itemListElement: [
-              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Onderzoek en advies' } },
-              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Uitvoering brandvertragende maatregelen' } },
-              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Eindrapportage en certificering' } }
-            ]
-          }
-        }}
+        breadcrumbItems={homeBreadcrumbs}
+        structuredData={homeStructuredData}
       />
 
       {/* Hero Section */}
       <section className="hero-section">
-        {/* YouTube Video Background */}
-        <div className="hero-video-wrapper">
+        {/* YouTube Video Background (decorative) */}
+        <div className="hero-video-wrapper" aria-hidden="true">
           <iframe
             className="hero-video"
-            src="https://www.youtube.com/embed/qHVwcZWSJT0?autoplay=1&mute=1&loop=1&playlist=qHVwcZWSJT0&controls=0&showinfo=0"
-            title="Secuur Brandveiligheid"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+            src="https://www.youtube-nocookie.com/embed/qHVwcZWSJT0?autoplay=1&mute=1&loop=1&playlist=qHVwcZWSJT0&controls=0&showinfo=0&modestbranding=1"
+            title="Secuur Brandveiligheid achtergrondvideo"
+            tabIndex="-1"
+            allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
           ></iframe>
           <div className="hero-overlay"></div>
@@ -55,7 +61,7 @@ export default function Home() {
 
         {/* Logo Overlay on top of video */}
         <div className="hero-logo-overlay">
-          <img src="/secuurbv/images/extra-tijd-header.svg" alt="Extra Tijd Logo" className="hero-logo-image" />
+          <img src={`${process.env.PUBLIC_URL}/images/extra-tijd-header.svg`} alt="" className="hero-logo-image" />
         </div>
       </section>
 
@@ -77,12 +83,29 @@ export default function Home() {
           <div className="linkedin-grid">
             {homepage.linkedin.posts.map((post) => (
               <article key={post.id} className="linkedin-card">
-                <iframe
-                  className="linkedin-embed"
-                  src={post.embedUrl}
-                  title="LinkedIn post van Secuur Brandveiligheid"
-                  loading="lazy"
-                ></iframe>
+                {cookiesAccepted ? (
+                  <iframe
+                    className="linkedin-embed"
+                    src={post.embedUrl}
+                    title="LinkedIn post van Secuur Brandveiligheid"
+                    loading="lazy"
+                  ></iframe>
+                ) : (
+                  <div className="embed-consent-placeholder">
+                    <p>
+                      Om LinkedIn-berichten te tonen plaatst LinkedIn cookies. Accepteer de
+                      cookies om dit bericht te bekijken.
+                    </p>
+                    <div className="embed-consent-actions">
+                      <button type="button" onClick={accept} className="btn btn-primary">
+                        Cookies accepteren
+                      </button>
+                      <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="embed-consent-link">
+                        Of open op LinkedIn &rarr;
+                      </a>
+                    </div>
+                  </div>
+                )}
                 <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="linkedin-link">
                   Open op LinkedIn
                 </a>
@@ -127,13 +150,29 @@ export default function Home() {
         <div className="container">
           <div className="safety-wrapper">
             <div className="safety-video">
-              <iframe
-                className="safety-video-embed"
-                src="https://www.youtube.com/embed/qHVwcZWSJT0?autoplay=1&mute=1&loop=1&playlist=qHVwcZWSJT0&controls=0&showinfo=0"
-                title="Secuur Brandveiligheid"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
-                allowFullScreen
-              ></iframe>
+              {safetyVideoLoaded ? (
+                <iframe
+                  className="safety-video-embed"
+                  src="https://www.youtube-nocookie.com/embed/qHVwcZWSJT0?autoplay=1&rel=0&modestbranding=1"
+                  title="Secuur Brandveiligheid"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              ) : (
+                <button
+                  type="button"
+                  className="safety-video-poster"
+                  onClick={() => setSafetyVideoLoaded(true)}
+                  aria-label="Video afspelen"
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/qHVwcZWSJT0/hqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span className="safety-video-play" aria-hidden="true">▶</span>
+                </button>
+              )}
             </div>
             <div className="safety-text">
               <h2>{homepage.safetySection.title}</h2>

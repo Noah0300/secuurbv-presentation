@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import './ContactForm.css';
 
+const FORM_ENDPOINT =
+  process.env.REACT_APP_CONTACT_FORM_ENDPOINT ||
+  'https://formsubmit.co/ajax/info@secuurbv.nl';
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
@@ -8,7 +12,8 @@ export default function ContactForm() {
     phone: '',
     company: '',
     subject: '',
-    message: ''
+    message: '',
+    _honey: ''
   });
 
   const [status, setStatus] = useState(null);
@@ -16,67 +21,88 @@ export default function ContactForm() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const validateEmail = (email) => {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(email);
-  };
+  const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    // Validation
+    if (formData._honey) {
+      // honeypot triggered — pretend it worked, but don't send
+      setStatus({ type: 'success', message: 'Bedankt! We nemen zo snel mogelijk contact op.' });
+      return;
+    }
+
     if (!formData.name.trim()) {
       setStatus({ type: 'error', message: 'Vul uw naam in alstublieft.' });
-      setIsSubmitting(false);
       return;
     }
-
     if (!validateEmail(formData.email)) {
       setStatus({ type: 'error', message: 'Voer een geldig e-mailadres in.' });
-      setIsSubmitting(false);
       return;
     }
-
     if (!formData.message.trim()) {
       setStatus({ type: 'error', message: 'Vul uw bericht in alstublieft.' });
-      setIsSubmitting(false);
       return;
     }
 
-    try {
-      // In production: send to backend/email service
-      // For now: simulate successful submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
+    setIsSubmitting(true);
+    setStatus(null);
 
-      console.log('Form submitted:', formData);
+    try {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        subject: formData.subject || 'Nieuw bericht via secuurbv.nl',
+        message: formData.message,
+        _subject: formData.subject
+          ? `Contactformulier: ${formData.subject}`
+          : 'Nieuw bericht via secuurbv.nl',
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server returned ${response.status}`);
+      }
+
+      const data = await response.json().catch(() => ({}));
+      if (data && data.success === 'false') {
+        throw new Error(data.message || 'Verzenden mislukt');
+      }
+
       setStatus({
         type: 'success',
         message: 'Bedankt! We nemen zo snel mogelijk contact op.'
       });
-
-      // Reset form
       setFormData({
         name: '',
         email: '',
         phone: '',
         company: '',
         subject: '',
-        message: ''
+        message: '',
+        _honey: ''
       });
-
-      // Clear message after 5 seconds
-      setTimeout(() => setStatus(null), 5000);
+      setTimeout(() => setStatus(null), 6000);
     } catch (error) {
       setStatus({
         type: 'error',
-        message: 'Er is een fout opgetreden. Probeer het later opnieuw.'
+        message:
+          'Er ging iets mis bij het verzenden. Probeer het later opnieuw of mail rechtstreeks naar info@secuurbv.nl.'
       });
     } finally {
       setIsSubmitting(false);
@@ -84,14 +110,24 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit} noValidate>
       <h3>Contactformulier</h3>
 
       {status && (
-        <div className={`form-message form-${status.type}`}>
-          {status.message}
-        </div>
+        <div className={`form-message form-${status.type}`}>{status.message}</div>
       )}
+
+      {/* Honeypot — hidden from real users, bots fill it */}
+      <input
+        type="text"
+        name="_honey"
+        value={formData._honey}
+        onChange={handleChange}
+        tabIndex="-1"
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
+      />
 
       <div className="form-group">
         <label htmlFor="name">Naam *</label>
@@ -102,6 +138,7 @@ export default function ContactForm() {
           value={formData.name}
           onChange={handleChange}
           required
+          autoComplete="name"
           className="form-control"
         />
       </div>
@@ -115,6 +152,7 @@ export default function ContactForm() {
           value={formData.email}
           onChange={handleChange}
           required
+          autoComplete="email"
           className="form-control"
         />
       </div>
@@ -127,6 +165,7 @@ export default function ContactForm() {
           name="phone"
           value={formData.phone}
           onChange={handleChange}
+          autoComplete="tel"
           className="form-control"
         />
       </div>
@@ -139,6 +178,7 @@ export default function ContactForm() {
           name="company"
           value={formData.company}
           onChange={handleChange}
+          autoComplete="organization"
           className="form-control"
         />
       </div>
@@ -168,11 +208,7 @@ export default function ContactForm() {
         ></textarea>
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="btn btn-primary"
-      >
+      <button type="submit" disabled={isSubmitting} className="btn btn-primary">
         {isSubmitting ? 'Verzenden...' : 'Verzenden'}
       </button>
     </form>

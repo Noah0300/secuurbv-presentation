@@ -1,8 +1,7 @@
 // Secuur BV Website Data
 // All content centralized for easy management
 
-// For GitHub Pages, images are at /secuurbv/images/
-const BASE_URL = '/secuurbv';
+const BASE_URL = process.env.PUBLIC_URL || '';
 const imageUrl = (path) => `${BASE_URL}${path}`;
 
 export const siteData = {
@@ -104,6 +103,10 @@ export const siteData = {
         {
           image: imageUrl('/images/iso9001.png'),
           alt: "ISO 9001"
+        },
+        {
+          image: imageUrl('/images/SCL_original_Trede_2.jpeg'),
+          alt: "SCL original Trede 2"
         }
       ]
     },
@@ -143,34 +146,17 @@ export const siteData = {
       {
         id: 3,
         title: "Het Eindrapport",
-        image: imageUrl('/images/Het-Eindrapport-1920x1080-1-1.jpg'),
+        image: imageUrl('/images/Het-Eindrapport-1920x1080-1-1.png'),
         content: "Het eindrapport dat uit ons logboek komt is ook voorzien van alle certificaten en kan direct aan het bevoegd gezag worden voorgelegd.",
         link: "/werkwijze"
       }
     ]
   },
 
-  // Projecten Page
-  projects: [
-    {
-      id: 1,
-      slug: "ziekenhuis-erasmus-mc",
-      title: "Ziekenhuis Erasmus MC",
-      image: imageUrl('/images/220330-Secuur-BV-Projecten-Erasmus.jpg'),
-      excerpt: "Met het Erasmus MC hebben wij een contract gesloten, om gedurende 10 jaar alle bouwkundig onderhoud te plegen en storingen te verhelpen.",
-      content: "Met het Erasmus MC hebben wij een contract gesloten, om gedurende 10 jaar alle bouwkundig onderhoud te plegen en storingen te verhelpen. Het Erasmus MC is voortdurend in ontwikkeling om aan de veranderende zorgwensen en -eisen te kunnen blijven voldoen. Daardoor vinden er continu verbouwingen plaats. Als een verbouwing aanpassingen in de infrastructuur van leidingen en bekabeling tot gevolg heeft, dan krijgt de brandveiligheid daarin direct extra aandacht. Jaarlijks gaat het totaal om zo'n 500 mutaties.",
-      link: "/projecten/ziekenhuis-erasmus-mc"
-    },
-    {
-      id: 2,
-      slug: "parkeergarage-capelle-aan-den-ijssel",
-      title: "Parkeergarage Capelle aan den IJssel",
-      image: imageUrl('/images/220330-Secuur-BV-Projecten-Capelle.jpg'),
-      excerpt: "De oudere parkeergarage in Capelle aan den IJssel was weliswaar nog niet afgeschreven, maar de plafonds vertoonden slijtage waardoor er instortingsgevaar dreigde.",
-      content: "De oudere parkeergarage in Capelle aan den IJssel was weliswaar nog niet afgeschreven, maar de plafonds vertoonden slijtage waardoor er instortingsgevaar dreigde. Die plafonds hebben wij verwijderd. Onder het eerste, verborgen plafond bevonden zich echter diverse leidingen. In een totale periode van 6 weken hebben wij de brandvertraging in 20 fases uitgevoerd en zijn er 375 situaties verbeterd.",
-      link: "/projecten/parkeergarage-capelle-aan-den-ijssel"
-    }
-  ],
+  // Projecten Page — momenteel geen actuele projecten beschikbaar.
+  // Voeg hier nieuwe projecten toe in hetzelfde format als hieronder beschreven:
+  //   { id, slug, title, image: imageUrl('/images/...'), excerpt, content, link: '/projecten/<slug>' }
+  projects: [],
 
   // Over Ons Page
   overOns: {
@@ -196,7 +182,7 @@ export const siteData = {
       {
         title: "Onderzoek & advies",
         content: "Onderzoek en advies naar brandgevaarlijke plekken is de basis voor ons werk. Maar voordat wij ermee aan de slag gaan kijken we vooral naar mogelijk betere alternatieven.",
-        image: imageUrl('/images/220318-Secuur-BV-Werkwijze-Onderzoek-en-Advies-2.jpg'),
+        image: imageUrl('/images/220330-Secuur-BV-Werkwijze-Onderzoek-en-Advies-2.jpg'),
         iconImage: imageUrl('/images/220330-Secuur-BV-icon-Onderzoek-en-advies.png')
       },
       {
@@ -208,7 +194,7 @@ export const siteData = {
       {
         title: "Het eindrapport",
         content: "Het eindrapport dat uit ons logboek komt is ook voorzien van alle certificaten en kan direct aan het bevoegd gezag worden voorgelegd.",
-        image: imageUrl('/images/Het-Eindrapport-1920x1080-1-1.jpg'),
+        image: imageUrl('/images/Het-Eindrapport-1920x1080-1-1.png'),
         iconImage: imageUrl('/images/220330-Secuur-BV-icon-Eindrapport.png')
       }
     ]

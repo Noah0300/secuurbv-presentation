@@ -1,60 +1,24 @@
-import { useEffect } from 'react';
+import React, { useMemo } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 
 const SITE_NAME = 'Secuur Brandveiligheid';
-const SITE_URL = 'https://www.secuurbv.nl';
+const SITE_URL = (process.env.REACT_APP_SITE_URL || 'https://www.secuurbv.nl').replace(/\/$/, '');
 const DEFAULT_IMAGE = `${SITE_URL}/wp-content/uploads/2023/06/Secuur-Beeldmerk.png`;
 const DEFAULT_KEYWORDS = 'brandveiligheid, passieve brandveiligheid, bouwkundige brandveiligheid, Secuur Brandveiligheid, Schiedam';
 
-function setMetaTag(attr, key, content) {
-  if (!content) {
-    return;
-  }
-
-  let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
-
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attr, key);
-    document.head.appendChild(tag);
-  }
-
-  tag.setAttribute('content', content);
-}
-
-function setCanonical(url) {
-  let link = document.head.querySelector('link[rel="canonical"]');
-
-  if (!link) {
-    link = document.createElement('link');
-    link.setAttribute('rel', 'canonical');
-    document.head.appendChild(link);
-  }
-
-  link.setAttribute('href', url);
-}
-
 function normalizePath(pathname) {
-  if (!pathname || pathname === '/') {
-    return '/';
-  }
-
+  if (!pathname || pathname === '/') return '/';
   return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 }
 
 function toArray(value) {
-  if (!value) {
-    return [];
-  }
-
+  if (!value) return [];
   return Array.isArray(value) ? value : [value];
 }
 
 function buildBreadcrumbSchema(items) {
-  if (!items || items.length === 0) {
-    return null;
-  }
-
+  if (!items || items.length === 0) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -109,36 +73,12 @@ export default function Seo({
 }) {
   const location = useLocation();
 
-  useEffect(() => {
-    const pageTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
-    const canonical = `${SITE_URL}${normalizePath(location.pathname)}`;
-    const robots = noIndex ? 'noindex, nofollow' : 'index, follow';
-    const metaKeywords = keywords || DEFAULT_KEYWORDS;
+  const pageTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const canonical = `${SITE_URL}${normalizePath(location.pathname)}`;
+  const robots = noIndex ? 'noindex, nofollow' : 'index, follow';
+  const metaKeywords = keywords || DEFAULT_KEYWORDS;
 
-    document.title = pageTitle;
-    setCanonical(canonical);
-
-    setMetaTag('name', 'description', description);
-    setMetaTag('name', 'keywords', metaKeywords);
-    setMetaTag('name', 'robots', robots);
-
-    setMetaTag('property', 'og:site_name', SITE_NAME);
-    setMetaTag('property', 'og:title', pageTitle);
-    setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:type', type);
-    setMetaTag('property', 'og:url', canonical);
-    setMetaTag('property', 'og:image', image);
-
-    setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', pageTitle);
-    setMetaTag('name', 'twitter:description', description);
-    setMetaTag('name', 'twitter:image', image);
-
-    const existingJsonLd = document.head.querySelector('script[data-seo-jsonld="true"]');
-    if (existingJsonLd) {
-      existingJsonLd.remove();
-    }
-
+  const jsonLd = useMemo(() => {
     const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
     const pageSchemas = toArray(structuredData);
     const schemas = [
@@ -146,15 +86,33 @@ export default function Seo({
       ...pageSchemas,
       ...(breadcrumbSchema ? [breadcrumbSchema] : [])
     ];
+    if (schemas.length === 0) return null;
+    return JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
+  }, [structuredData, breadcrumbItems, noIndex]);
 
-    if (schemas.length > 0) {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-seo-jsonld', 'true');
-      script.text = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
-      document.head.appendChild(script);
-    }
-  }, [title, description, keywords, image, type, noIndex, location.pathname, structuredData, breadcrumbItems]);
+  return (
+    <Helmet>
+      <title>{pageTitle}</title>
+      <link rel="canonical" href={canonical} />
+      <meta name="description" content={description} />
+      <meta name="keywords" content={metaKeywords} />
+      <meta name="robots" content={robots} />
 
-  return null;
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:type" content={type} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={image} />
+
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image} />
+
+      {jsonLd && (
+        <script type="application/ld+json">{jsonLd}</script>
+      )}
+    </Helmet>
+  );
 }

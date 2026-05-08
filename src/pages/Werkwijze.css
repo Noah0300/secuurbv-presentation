@@ -1,105 +1,275 @@
+/* ============================================
+   WERKWIJZE PAGE — Visual redesign (timeline)
+   ============================================ */
+
 .werkwijze-page {
   background: #ffffff;
 }
 
-.section.werkwijze-header {
-  background: #ffffff;
-  color: var(--heading-color);
-  border-bottom: none;
-  padding-top: 30px;
-  padding-bottom: 6px;
-}
-
-.werkwijze-header h1,
-.werkwijze-header .subtitle {
-  color: var(--heading-color);
-}
-
-.werkwijze-header h1 {
-  margin-bottom: 8px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #FF6600;
-  text-align: center;
-}
-
-.werkwijze-header .subtitle {
-  color: var(--text-color);
-  max-width: 900px;
-  font-size: 1.08rem;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.section.werkwijze-content {
-  padding-top: 16px;
-  padding-bottom: 70px;
-}
-
-.werkwijze-flow {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.werkwijze-block {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 1rem;
-  background: #fff;
-  border: 1px solid #ebebeb;
-  border-left: 4px solid #f06923;
-  border-radius: 8px;
-  padding: 1.2rem;
-  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
-}
-
-.werkwijze-step {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  background: #f06923;
+/* ----- Hero ----- */
+.ww-hero {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
   color: #fff;
+  overflow: hidden;
+}
+
+.ww-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(29, 30, 28, 0.92) 0%,
+    rgba(29, 30, 28, 0.75) 55%,
+    rgba(29, 30, 28, 0.55) 100%
+  );
+}
+
+.ww-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 20px;
+  max-width: 900px;
+}
+
+.ww-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #F06923;
+  padding-bottom: 0.5rem;
+  position: relative;
+}
+
+.ww-eyebrow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  background: #F06923;
+}
+
+.ww-title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin: 1.25rem 0 1.5rem;
+  color: #fff;
+}
+
+.ww-lead {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 720px;
+  margin: 0;
+}
+
+/* ----- Timeline ----- */
+.ww-timeline {
+  padding: 6rem 0;
+  background: #ffffff;
+}
+
+.ww-timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Vertical orange line connecting all steps */
+.ww-timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 38px;
+  top: 36px;
+  bottom: 36px;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    #F06923 0%,
+    #F06923 calc(100% - 60px),
+    rgba(240, 105, 35, 0.15) 100%
+  );
+  border-radius: 2px;
+}
+
+.ww-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+  padding-bottom: 2.5rem;
+}
+
+.ww-step:last-child {
+  padding-bottom: 0;
+}
+
+/* Numbered circle marker */
+.ww-step-marker {
+  position: relative;
+  z-index: 1;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #F06923;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
-  margin-top: 0.2rem;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(240, 105, 35, 0.35);
+  border: 4px solid #fff;
+  outline: 3px solid rgba(240, 105, 35, 0.15);
+  transition: transform 0.3s ease;
 }
 
-.werkwijze-block-content h2 {
-  margin-bottom: 0.5rem;
-  color: #313131;
-  font-size: 1.35rem;
+.ww-step:hover .ww-step-marker {
+  transform: scale(1.06);
 }
 
-.werkwijze-block-content p {
-  margin: 0;
+.ww-step-num {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* Step card */
+.ww-step-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ww-step-card::before {
+  /* Small arrow connecting card to marker */
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 28px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 10px solid #fff;
+  filter: drop-shadow(-2px 0 1px rgba(0, 0, 0, 0.04));
+}
+
+.ww-step:hover .ww-step-card {
+  transform: translateX(4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.10);
+  border-color: rgba(240, 105, 35, 0.25);
+}
+
+.ww-step-title {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.3px;
+  margin: 0 0 0.85rem;
+  position: relative;
+  padding-bottom: 0.85rem;
+}
+
+.ww-step-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  background: #F06923;
+}
+
+.ww-step-text {
+  font-size: 0.98rem;
+  line-height: 1.85;
   color: #555;
-  line-height: 1.75;
+  margin: 0;
 }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
 
 @media (max-width: 768px) {
-  .section.werkwijze-header {
-    padding-top: 20px;
-    padding-bottom: 4px;
+  .ww-hero {
+    min-height: 360px;
   }
 
-  .werkwijze-header h1 {
-    margin-bottom: 6px;
-    padding-bottom: 8px;
+  .ww-hero-inner {
+    padding: 3.5rem 20px;
   }
 
-  .section.werkwijze-content {
-    padding-top: 12px;
-    padding-bottom: 45px;
+  .ww-timeline {
+    padding: 3.5rem 0;
   }
 
-  .werkwijze-block {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
+  .ww-timeline-list::before {
+    left: 26px;
+    top: 26px;
+    bottom: 26px;
   }
 
-  .werkwijze-step {
-    margin-top: 0;
+  .ww-step {
+    grid-template-columns: 56px 1fr;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+  .ww-step-marker {
+    width: 56px;
+    height: 56px;
+    border-width: 3px;
+    outline-width: 2px;
+  }
+
+  .ww-step-num {
+    font-size: 1.05rem;
+  }
+
+  .ww-step-card {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .ww-step-card::before {
+    left: -8px;
+    top: 18px;
+    border-top-width: 8px;
+    border-bottom-width: 8px;
+    border-right-width: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ww-hero {
+    min-height: 300px;
+  }
+
+  .ww-hero-inner {
+    padding: 3rem 16px;
+  }
+
+  .ww-step-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
   }
 }

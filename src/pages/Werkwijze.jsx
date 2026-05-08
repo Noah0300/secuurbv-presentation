@@ -27,6 +27,8 @@ export default function Werkwijze() {
     }
   ];
 
+  const heroBg = `${process.env.PUBLIC_URL}/images/Onderzoek-Advies19201080.jpeg`;
+
   return (
     <div className="werkwijze-page">
       <Seo
@@ -42,37 +44,40 @@ export default function Werkwijze() {
           '@type': 'Service',
           name: 'Werkwijze brandveiligheidsprojecten',
           serviceType: 'Onderzoek, uitvoering en rapportage brandveiligheid',
-          provider: {
-            '@type': 'Organization',
-            name: 'Secuur Brandveiligheid B.V.'
-          },
+          provider: { '@type': 'Organization', name: 'Secuur Brandveiligheid B.V.' },
           areaServed: 'Nederland'
         }}
       />
 
-      <section className="section werkwijze-header">
-        <div className="container">
-          <h1>Onze werkwijze</h1>
-          <p className="subtitle">
+      {/* Hero */}
+      <section className="ww-hero" style={{ backgroundImage: `url(${heroBg})` }}>
+        <div className="ww-hero-overlay" aria-hidden="true" />
+        <div className="container ww-hero-inner">
+          <span className="ww-eyebrow">Werkwijze</span>
+          <h1 className="ww-title">Onze werkwijze</h1>
+          <p className="ww-lead">
             Een duidelijke aanpak in een logische volgorde, met aandacht voor veiligheid,
             planning en de mensen in het gebouw.
           </p>
         </div>
       </section>
 
-      <section className="section werkwijze-content">
+      {/* Timeline */}
+      <section className="ww-timeline">
         <div className="container">
-          <div className="werkwijze-flow">
+          <ol className="ww-timeline-list">
             {sections.map((section, index) => (
-              <article key={section.title} className="werkwijze-block">
-                <div className="werkwijze-step">{index + 1}</div>
-                <div className="werkwijze-block-content">
-                  <h2>{section.title}</h2>
-                  <p>{section.text}</p>
+              <li key={section.title} className="ww-step">
+                <div className="ww-step-marker" aria-hidden="true">
+                  <span className="ww-step-num">{String(index + 1).padStart(2, '0')}</span>
                 </div>
-              </article>
+                <div className="ww-step-card">
+                  <h2 className="ww-step-title">{section.title}</h2>
+                  <p className="ww-step-text">{section.text}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

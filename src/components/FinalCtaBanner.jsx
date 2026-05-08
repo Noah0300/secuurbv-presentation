@@ -7,7 +7,7 @@ export default function FinalCtaBanner() {
     <section
       className="final-cta-banner"
       style={{
-        backgroundImage: "url('/secuurbv/images/Vacature-Werkvoorbereider-Calculator.jpeg')"
+        backgroundImage: `url('${process.env.PUBLIC_URL}/images/Vacature-Werkvoorbereider-Calculator.jpeg')`
       }}
     >
       <div className="final-cta-banner-overlay"></div>
